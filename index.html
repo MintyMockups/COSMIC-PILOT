@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cosmic Pilot: Sector Navigation Map</title>
+    <!-- Tailwind CSS CDN for Utility Classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- External Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700;900&family=Fredoka:wght@600;700&family=Nunito:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Link to Modular Map Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+    <div id="level-select-screen" class="absolute inset-0 z-10 flex flex-col overflow-hidden">
+        
+        <!-- Starfield Backdrop Canvas -->
+        <canvas id="starfield" class="absolute inset-0 z-0 pointer-events-none"></canvas>
+
+        <div class="app-container">
+            
+            <!-- Map Telemetry HUD Header -->
+            <header class="hud-header">
+                <div class="hud-stats">
+                    <div class="stat-badge" title="Thruster Battery reserves">
+                        <span class="icon">⚡</span>
+                        <span id="lives-display">5</span>
+                        <span id="life-countdown" class="sub-label"></span>
+                    </div>
+                    <div class="stat-badge" title="Cosmic Shards">
+                        <span class="icon">🪙</span>
+                        <span id="gold-display">150</span>
+                    </div>
+                    <div class="stat-badge" title="Total Stars Gained">
+                        <span class="icon" style="color:var(--cosmic-gold)">★</span>
+                        <span id="stars-total-display">0/60</span>
+                    </div>
+                </div>
+
+                <div class="active-episode-display" id="active-episode-hud">
+                    SECTOR I: ORBITAL PROXIMITY
+                </div>
+
+                <button id="audio-toggle" class="audio-toggle-btn">🔊 Sound On</button>
+            </header>
+
+            <!-- Fixed Sidebar Control Drawer (Locks to the left of the viewport) -->
+            <div class="sidebar-panel" id="sidebar-panel">
+                <button class="sidebar-close-btn" onclick="toggleSidebar(false)">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+                <div class="sidebar-header">🛰️ FLIGHT TELEMETRY</div>
+                
+                <div class="sidebar-section-title">Pilot Diagnostic Status</div>
+                <div class="sidebar-stats-box">
+                    <div class="sidebar-stat-row">
+                        <span class="sidebar-stat-label">⚡ Battery Cells</span>
+                        <span id="sidebar-lives-val">5</span>
+                    </div>
+                    <div class="sidebar-stat-row">
+                        <span class="sidebar-stat-label">🪙 Shards Bal</span>
+                        <span class="val" id="sidebar-gold-val">150</span>
+                    </div>
+                    <div class="sidebar-stat-row">
+                        <span class="sidebar-stat-label">★ Badges Gained</span>
+                        <span id="sidebar-stars-val">0/60</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-section-title">Identify Pilot Vessel</div>
+                <div class="sidebar-avatar-grid">
+                    <div class="sidebar-avatar-card selected" id="picker-rocket" onclick="selectActiveAvatar('🚀', this)">🚀</div>
+                    <div class="sidebar-avatar-card" id="picker-alien" onclick="selectActiveAvatar('👾', this)">👾</div>
+                    <div class="sidebar-avatar-card" id="picker-kitty" onclick="selectActiveAvatar('😸', this)">😸</div>
+                    <div class="sidebar-avatar-card" id="picker-rover" onclick="selectActiveAvatar('🤖', this)">🤖</div>
+                </div>
+
+                <div class="sidebar-section-title">Command Nanite Drop</div>
+                <div class="fuel-claim-box">
+                    <p style="font-size:0.7rem; color:#fff; margin:0 0 10px 0;">Request extra flight logistics nanites from the station!</p>
+                    <button class="fuel-btn" id="sidebar-fuel-btn" onclick="claimDailyFuel()">Request 🪙 50 Nanites</button>
+                </div>
+
+                <div class="sidebar-section-title">Navigation Merits</div>
+                <div id="achievements-container"></div>
+
+                <div class="sidebar-section-title" style="margin-top:20px;">Safety Controls</div>
+                <button class="meta-btn" style="width:100%" onclick="resetGameProgress()">Factory Reset Flight Log</button>
+            </div>
+
+            <!-- Fixed Console Open Tab -->
+            <div class="slide-panel-tab" onclick="toggleSidebar(true)">🛰️ SYSTEM CONSOLE</div>
+
+            <!-- Scrollable Sector Map Viewport -->
+            <div class="map-viewport" id="map-viewport">
+                <div class="map-canvas-container" id="map-canvas-container">
+                    
+                    <!-- Dotted Path Connection Overlay -->
+                    <svg id="map-svg">
+                        <path id="svg-path-glow" fill="none" stroke="rgba(0,0,0,0.3)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                        <path id="svg-path-core" fill="none" stroke="#a5b4fc" stroke-width="8" />
+                    </svg>
+
+                    <!-- Particle Burst Animation Overlay Canvas -->
+                    <canvas id="map-effects-canvas"></canvas>
+
+                    <!-- Star System Map Decorative Elements -->
+                    <div class="celestial-body spiral-galaxy" id="galaxy-deco-1"></div>
+                    <div class="celestial-body ring-planet" id="planet-deco-1"></div>
+                    <div class="celestial-body glowing-sun" id="sun-deco-1"></div>
+                    <div class="celestial-body spiral-galaxy" id="galaxy-deco-2"></div>
+
+                    <!-- Selected Pilot Avatar Pointer -->
+                    <div class="active-pointer" id="active-pointer">🚀</div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Link to Modular Map JavaScript Logics -->
+    <script src="index.js"></script>
+</body>
+</html>

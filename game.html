@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Cosmic Pilot: Deep Space Simulator</title>
+    <!-- Tailwind CSS CDN for Simulator UI overlays -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="game.css">
+</head>
+<body class="bg-[#000105] text-slate-200 h-screen w-screen overflow-hidden select-none relative touch-none">
+
+    <div id="gameplay-screen" class="absolute inset-0 z-0 select-none touch-none bg-[#000105]">
+        
+        <!-- Flight Simulation Drawing Surface -->
+        <canvas id="gameCanvas" class="absolute inset-0 z-0"></canvas>
+
+        <!-- Exit and Return back to Sector Coordinates Map -->
+        <div class="absolute top-6 left-6 z-10 flex gap-3">
+            <button onclick="exitToMap()" class="px-4 py-2 rounded-full bg-slate-900/60 backdrop-blur-md border border-indigo-500/30 flex items-center gap-1.5 text-[10px] text-indigo-300 font-black tracking-widest hover:bg-slate-800 transition-colors shadow-lg">
+                🛰️ SECTOR MAP
+            </button>
+        </div>
+
+        <!-- Custom Background Image Loader -->
+        <div class="absolute top-6 right-6 z-10 flex gap-3">
+            <label class="cursor-pointer px-4 py-2 rounded-full bg-slate-900/60 backdrop-blur-md border border-indigo-500/30 flex items-center gap-1.5 text-[10px] text-indigo-300 font-black tracking-widest hover:bg-slate-800 transition-colors shadow-lg">
+                📁 LOAD BG
+                <input type="file" id="bg-upload" accept="image/*" class="hidden">
+            </label>
+        </div>
+
+        <!-- Virtual Screen Expansion Button -->
+        <div class="absolute top-6 left-1/2 -translate-x-1/2 z-10 md:hidden">
+            <button id="mobile-fs-btn" class="px-4 py-2 rounded-full bg-slate-900/60 backdrop-blur-md border border-indigo-500/30 flex items-center gap-1.5 text-[10px] text-indigo-300 font-black tracking-widest hover:bg-slate-800 transition-colors">
+                ⛶ FULLSCREEN
+            </button>
+        </div>
+
+        <!-- Mobile Touchpad Control Overlays -->
+        <!-- Left Side Yaw Pads -->
+        <div class="fixed bottom-8 left-8 flex gap-4 z-10 md:hidden select-none touch-none">
+            <button id="mobile-left" class="w-16 h-16 rounded-full bg-slate-900/60 backdrop-blur-md border border-indigo-500/30 flex items-center justify-center text-slate-200 active:bg-indigo-600/50 transition-all select-none touch-none shadow-md">
+                <svg class="w-7 h-7 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 15a4 4 0 0 0-4-4H4m0 0l4-4m-4 4l4 4" />
+                </svg>
+            </button>
+            <button id="mobile-right" class="w-16 h-16 rounded-full bg-slate-900/60 backdrop-blur-md border border-indigo-500/30 flex items-center justify-center text-slate-200 active:bg-indigo-600/50 transition-all select-none touch-none shadow-md">
+                <svg class="w-7 h-7 text-indigo-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 15a4 4 0 0 1 4-4h6m0 0l-4-4m4 4l-4 4" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Right Side Acceleration Pad -->
+        <div class="fixed bottom-8 right-8 z-10 md:hidden select-none touch-none">
+            <button id="mobile-thrust" class="w-24 h-24 rounded-full bg-indigo-600/40 backdrop-blur-md border-2 border-indigo-400/40 flex items-center justify-center text-white active:bg-indigo-500/80 shadow-lg shadow-indigo-500/15 transition-all select-none touch-none">
+                <svg class="w-11 h-11 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L5 9h4v5h6V9h4L12 2z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 17l3 4 3-4" stroke="#f97316" stroke-width="2.5" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 16l2 2 2-2" stroke="#fdba74" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Link to Modular Flight Simulator Sandbox Engine -->
+    <script src="game.js"></script>
+</body>
+</html>
